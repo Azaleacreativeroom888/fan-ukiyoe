@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浮世絵の勉強ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2250;
+    --navy-deep: #0a1738;
+    --sky: #9bdcf7;
+    --sky-dim: #6fb8d9;
+    --cream: #f6edd2;
+    --red: #d1202f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    padding: 16px;
+    font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    color: var(--sky);
+    line-height: 1.9;
+  }
+  .page {
+    background: var(--navy);
+    max-width: 1000px;
+    margin: 0 auto;
+    border: 2px solid var(--navy-deep);
+    outline: 1px solid var(--cream);
+    outline-offset: -8px;
+    overflow: hidden;
+  }
+  a { color: var(--sky); }
+  a:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+
+  /* header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 28px 40px 0;
+  }
+  .brand { font-weight: 800; font-size: 1.1rem; letter-spacing: .12em; text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 24px; flex-wrap: wrap; }
+  nav a { text-decoration: none; padding-bottom: 2px; border-bottom: 2px solid transparent; }
+  nav a:hover, nav a[aria-current="page"] { border-bottom-color: var(--red); }
+
+  /* hero */
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    padding: 56px 40px 150px;
+    flex-wrap: wrap;
+  }
+  .sun {
+    position: absolute;
+    right: 12%;
+    top: 40px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: var(--red);
+    opacity: .95;
+  }
+  .hero-title {
+    position: relative;
+    writing-mode: vertical-rl;
+    font-size: clamp(2.6rem, 8vw, 4.4rem);
+    font-weight: 800;
+    letter-spacing: .25em;
+    line-height: 1.3;
+    color: var(--cream);
+    border-right: 4px solid var(--red);
+    padding-right: 20px;
+  }
+  .hero-text { position: relative; max-width: 380px; }
+  .hero-text p { margin-bottom: 14px; }
+  .hero-text .lead { font-size: 1.15rem; font-weight: 600; }
+  .waves { position: absolute; left: 0; bottom: 0; width: 100%; height: 110px; display: block; }
+
+  /* sections */
+  main section { padding: 56px 40px; border-top: 1px solid rgba(246,237,210,.35); }
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--cream);
+    margin-bottom: 8px;
+    letter-spacing: .1em;
+  }
+  h2::after { content: ""; display: block; width: 48px; height: 3px; background: var(--red); margin-top: 8px; }
+  .section-lead { margin: 16px 0 28px; max-width: 560px; }
+
+  .artists { list-style: none; display: grid; gap: 0; }
+  .artists li {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 20px;
+    padding: 16px 0 16px 18px;
+    border-left: 3px solid var(--red);
+    border-bottom: 1px dashed rgba(155,220,247,.35);
+  }
+  .artists li:last-child { border-bottom: none; }
+  .artists strong { color: var(--cream); font-size: 1.05rem; display: block; }
+  .artists small { color: var(--sky-dim); }
+
+  .updates { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+  .update { border: 1px solid var(--cream); padding: 22px 24px; }
+  .update h3 { color: var(--cream); font-size: 1.1rem; margin-bottom: 6px; }
+  .update time { color: var(--red); font-weight: 600; background: var(--cream); padding: 0 8px; font-size: .85rem; }
+  .update p { margin: 10px 0; }
+
+  footer {
+    text-align: center;
+    padding: 28px 20px 36px;
+    border-top: 1px solid rgba(246,237,210,.35);
+    font-size: .85rem;
+    color: var(--sky-dim);
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 8px; }
+    header, main section { padding-left: 22px; padding-right: 22px; }
+    .hero { padding: 40px 22px 130px; gap: 28px; }
+    .sun { width: 100px; height: 100px; right: 8%; top: 24px; }
+    .artists li { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <a class="brand" href="index.html">浮世絵の勉強ノート</a>
+    <nav aria-label="メインメニュー">
+      <ul>
+        <li><a href="index.html" aria-current="page">ホーム</a></li>
+        <li><a href="blog.html">ブログ</a></li>
+        <li><a href="gallery.html">ギャラリー</a></li>
+        <li><a href="about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="sun" aria-hidden="true"></div>
+    <h1 class="hero-title">浮世絵を学ぶ</h1>
+    <div class="hero-text">
+      <p class="lead">江戸の町人が愛した絵を、漫画家の目で見て、手を動かしながら勉強しています。</p>
+      <p>絵師ごとの線や色、構図の工夫を調べて、ブログに記録し、ギャラリーでは自分の漫画やイラストにして返していきます。</p>
+    </div>
+    <svg class="waves" viewBox="0 0 600 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <pattern id="seigaiha" width="60" height="30" patternUnits="userSpaceOnUse">
+          <g fill="#0f2250" stroke="#9bdcf7" stroke-width="1.4">
+            <circle cx="30" cy="30" r="28"/>
+            <circle cx="30" cy="30" r="20"/>
+            <circle cx="30" cy="30" r="12"/>
+            <circle cx="0" cy="15" r="28"/>
+            <circle cx="0" cy="15" r="20"/>
+            <circle cx="0" cy="15" r="12"/>
+            <circle cx="60" cy="15" r="28"/>
+            <circle cx="60" cy="15" r="20"/>
+            <circle cx="60" cy="15" r="12"/>
+          </g>
+        </pattern>
+      </defs>
+      <rect width="600" height="110" fill="url(#seigaiha)"/>
+    </svg>
+  </div>
+
+  <main>
+    <section aria-labelledby="artists-title">
+      <h2 id="artists-title">いま勉強している絵師</h2>
+      <p class="section-lead">気になった順に少しずつ増やしていきます。</p>
+      <ul class="artists">
+        <li>
+          <div><strong>菱川師宣</strong><small>江戸前期</small></div>
+          <p>「見返り美人図」で知られ、浮世絵版画の始まりをつくった人。</p>
+        </li>
+        <li>
+          <div><strong>鈴木春信</strong><small>江戸中期</small></div>
+          <p>多色刷りの錦絵を広めた。やわらかな色づかいが魅力。</p>
+        </li>
+        <li>
+          <div><strong>喜多川歌麿</strong><small>江戸中期〜後期</small></div>
+          <p>美人大首絵の名手。表情や髪の線の細かさを研究中。</p>
+        </li>
+        <li>
+          <div><strong>東洲斎写楽</strong><small>江戸後期</small></div>
+          <p>役者絵を約10か月で描き切った謎の絵師。誇張の効いた顔が面白い。</p>
+        </li>
+        <li>
+          <div><strong>葛飾北斎</strong><small>江戸後期</small></div>
+          <p>「冨嶽三十六景」の大波に代表される、大胆な構図の達人。</p>
+        </li>
+        <li>
+          <div><strong>歌川広重</strong><small>江戸後期</small></div>
+          <p>「東海道五十三次」など、風景と空気感の描き方を学びたい。</p>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="updates-title">
+      <h2 id="updates-title">サイトの中身</h2>
+      <p class="section-lead">日々の記録と、描いたものの置き場所です。</p>
+      <div class="updates">
+        <article class="update">
+          <h3><a href="blog.html">ブログ</a></h3>
+          <time datetime="2026-10-12">2026.10.12</time>
+          <p>勉強の進捗を、日付と短い日記でつぶやくように残します。</p>
+          <a href="blog.html">ブログを読む</a>
+        </article>
+        <article class="update">
+          <h3><a href="gallery.html">ギャラリー</a></h3>
+          <time datetime="2026-10-12">2026.10.12</time>
+          <p>浮世絵にちなんだ漫画、イラスト、4コマと、軽いコラムを置きます。</p>
+          <a href="gallery.html">ギャラリーを見る</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 浮世絵の勉強ノート</p>
+  </footer>
+
+</div>
+</body>
+</html>
