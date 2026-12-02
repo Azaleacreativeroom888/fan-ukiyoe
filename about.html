@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>このサイトについて｜浮世絵の勉強ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2250;
+    --navy-deep: #0a1738;
+    --sky: #9bdcf7;
+    --sky-dim: #6fb8d9;
+    --cream: #f6edd2;
+    --red: #d1202f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    padding: 16px;
+    font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    color: var(--sky);
+    line-height: 1.9;
+  }
+  .page {
+    background: var(--navy);
+    max-width: 1000px;
+    margin: 0 auto;
+    border: 2px solid var(--navy-deep);
+    outline: 1px solid var(--cream);
+    outline-offset: -8px;
+    overflow: hidden;
+  }
+  a { color: var(--sky); }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 3px;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 28px 40px 0;
+  }
+  .brand { font-weight: 800; font-size: 1.1rem; letter-spacing: .12em; text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 24px; flex-wrap: wrap; }
+  nav a { text-decoration: none; padding-bottom: 2px; border-bottom: 2px solid transparent; }
+  nav a:hover, nav a[aria-current="page"] { border-bottom-color: var(--red); }
+
+  .page-head { padding: 48px 40px 28px; }
+  h1 {
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    font-weight: 800;
+    color: var(--cream);
+    letter-spacing: .15em;
+    border-left: 4px solid var(--red);
+    padding-left: 16px;
+  }
+  .page-head p { margin-top: 14px; max-width: 520px; }
+
+  main section { padding: 44px 40px; border-top: 1px solid rgba(246,237,210,.35); }
+  h2 { font-size: 1.3rem; font-weight: 800; color: var(--cream); letter-spacing: .1em; }
+  h2::after { content: ""; display: block; width: 48px; height: 3px; background: var(--red); margin-top: 8px; }
+  .section-lead { margin: 16px 0 24px; max-width: 560px; }
+
+  /* link cards */
+  .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; list-style: none; }
+  .link-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    border: 1px solid var(--cream);
+    border-left: 4px solid var(--red);
+    padding: 14px 16px;
+    transition: background .2s;
+  }
+  .link-card:hover { background: var(--navy-deep); }
+  .link-icon { font-size: 1.5rem; flex-shrink: 0; width: 40px; text-align: center; }
+  .link-text { flex: 1; min-width: 0; }
+  .link-name { display: block; font-weight: 600; color: var(--cream); }
+  .link-desc { display: block; font-size: .8rem; color: var(--sky-dim); line-height: 1.6; }
+  .link-arrow { color: var(--red); font-size: 1.3rem; flex-shrink: 0; }
+
+  /* form */
+  .form-card { border: 1px solid var(--cream); padding: 28px 32px; max-width: 640px; }
+  .form-intro { margin-bottom: 22px; }
+  .form-group { margin-bottom: 18px; }
+  .form-label { display: block; font-size: .9rem; color: var(--cream); margin-bottom: 6px; font-weight: 600; }
+  .required { color: var(--red); background: var(--cream); font-size: .7rem; padding: 0 6px; font-style: normal; margin-left: 4px; }
+  .form-input, .form-textarea {
+    width: 100%;
+    background: var(--navy-deep);
+    border: 1px solid var(--sky-dim);
+    color: var(--sky);
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 10px 14px;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: #4f6f93; }
+  .form-input:focus, .form-textarea:focus { border-color: var(--cream); }
+  .form-textarea { resize: vertical; min-height: 140px; }
+  .field-error { display: block; font-size: .8rem; color: var(--cream); background: var(--red); margin-top: 6px; padding: 0 8px; }
+  .field-error:empty { display: none; }
+  .form-submit {
+    background: var(--red);
+    color: var(--cream);
+    border: 1px solid var(--cream);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: .15em;
+    padding: 10px 30px;
+    cursor: pointer;
+  }
+  .form-submit:hover { background: #e03545; }
+  .form-submit:disabled { opacity: .5; cursor: not-allowed; }
+  .form-success { border: 1px solid var(--cream); background: var(--navy-deep); color: var(--cream); padding: 14px 18px; margin-bottom: 20px; text-align: center; }
+  .form-error-global { border: 1px solid var(--red); background: var(--navy-deep); color: var(--cream); padding: 12px 16px; margin-bottom: 16px; }
+
+  .back-link { display: inline-block; margin-top: 8px; text-decoration: none; border-bottom: 2px solid var(--red); }
+
+  footer { padding: 26px 40px 34px; border-top: 1px solid rgba(246,237,210,.35); font-size: .8rem; color: var(--sky-dim); text-align: center; }
+  footer p { max-width: 760px; margin: 0 auto 8px; }
+
+  @media (max-width: 640px) {
+    body { padding: 8px; }
+    header, .page-head, main section, footer { padding-left: 22px; padding-right: 22px; }
+    .form-card { padding: 22px 18px; }
+    .link-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <a class="brand" href="index.html">浮世絵の勉強ノート</a>
+    <nav aria-label="メインメニュー">
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="blog.html">ブログ</a></li>
+        <li><a href="gallery.html">ギャラリー</a></li>
+        <li><a href="about.html" aria-current="page">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-head">
+    <h1>このサイトについて</h1>
+    <p>浮世絵を勉強している記録のサイトです。ご連絡は、下のSNSかメールフォームからお願いします。</p>
+  </div>
+
+  <main>
+    <section aria-labelledby="works-title">
+      <h2 id="works-title">漫画・イラスト掲載サイト</h2>
+      <p class="section-lead">オリジナル作品や二次創作は、こちらに載せています。</p>
+      <ul class="link-grid">
+        <li>
+          <a class="link-card" href="https://rookie.shonenjump.com/users/14728546961183734555" target="_blank" rel="noopener">
+            <span class="link-icon" aria-hidden="true">📚</span>
+            <span class="link-text"><span class="link-name">ジャンプルーキー</span><span class="link-desc">オリジナル漫画を掲載中</span></span>
+            <span class="link-arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-card" href="https://www.pixiv.net/users/105728284" target="_blank" rel="noopener">
+            <span class="link-icon" aria-hidden="true">🎨</span>
+            <span class="link-text"><span class="link-name">Pixiv</span><span class="link-desc">二次創作はこちらに掲載</span></span>
+            <span class="link-arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="sns-title">
+      <h2 id="sns-title">SNS・その他</h2>
+      <ul class="link-grid" style="margin-top:24px">
+        <li>
+          <a class="link-card" href="https://bsky.app/profile/azaleaazalea88.bsky.social" target="_blank" rel="noopener">
+            <span class="link-icon" aria-hidden="true">🦋</span>
+            <span class="link-text"><span class="link-name">Bluesky</span><span class="link-desc">近況・作品のお知らせ</span></span>
+            <span class="link-arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-card" href="https://www.youtube.com/@LilyPopins0512" target="_blank" rel="noopener">
+            <span class="link-icon" aria-hidden="true">🎬</span>
+            <span class="link-text"><span class="link-name">YouTube（リリポピ）</span><span class="link-desc">動画チャンネル</span></span>
+            <span class="link-arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-card" href="https://lilipopi.github.io/lilypopins/" target="_blank" rel="noopener">
+            <span class="link-icon" aria-hidden="true">🌸</span>
+            <span class="link-text"><span class="link-name">リリポピのホームページ</span><span class="link-desc">別サイト</span></span>
+            <span class="link-arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="sites-title">
+      <h2 id="sites-title">Azalea72のホームページ</h2>
+      <ul class="link-grid" style="margin-top:24px">
+        <li>
+          <a class="link-card" href="https://azaleacreativeroom888.github.io/storyreviewazalea/" target="_blank" rel="noopener">
+            <span class="link-icon" aria-hidden="true">📖</span>
+            <span class="link-text"><span class="link-name">書評サイト</span><span class="link-desc">本・アニメ・映画・ゲーム・小説の備忘録</span></span>
+            <span class="link-arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-card" href="https://azaleacreativeroom888.github.io/fan-english/" target="_blank" rel="noopener">
+            <span class="link-icon" aria-hidden="true">🍔</span>
+            <span class="link-text"><span class="link-name">英語サイト（English Site）</span><span class="link-desc">英語話者と英語学習者に向けたサイト</span></span>
+            <span class="link-arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+        <li>
+          <a class="link-card" href="https://azaleacreativeroom888.github.io/fan-watercolor/" target="_blank" rel="noopener">
+            <span class="link-icon" aria-hidden="true">☁️</span>
+            <span class="link-text"><span class="link-name">水彩画サイト</span><span class="link-desc">水彩画掲載</span></span>
+            <span class="link-arrow" aria-hidden="true">›</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="form-title">
+      <h2 id="form-title">お問い合わせフォーム</h2>
+      <div class="form-card" style="margin-top:24px">
+        <p class="form-intro">ご質問・ご感想などはこちらからどうぞ。<br>Gmailで受け取り、返信いたします。</p>
+
+        <div data-fs-success class="form-success" style="display:none;">
+          <p>メッセージを送信しました。ありがとうございます！</p>
+        </div>
+        <div data-fs-error class="form-error-global" style="display:none;"></div>
+
+        <form id="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+          <div class="form-group">
+            <label class="form-label" for="name">お名前</label>
+            <input class="form-input" type="text" id="name" name="name" placeholder="Azalea72">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">メールアドレス<span class="required">必須</span></label>
+            <input class="form-input" type="email" id="email" name="email" data-fs-field placeholder="example@email.com" required>
+            <span data-fs-error="email" class="field-error"></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">メッセージ<span class="required">必須</span></label>
+            <textarea class="form-textarea" id="message" name="message" data-fs-field placeholder="メッセージを入力してください…" rows="6" required></textarea>
+            <span data-fs-error="message" class="field-error"></span>
+          </div>
+          <button class="form-submit" type="submit" data-fs-submit-btn>送信する</button>
+        </form>
+      </div>
+    </section>
+
+    <section style="border-top:none; padding-top:0">
+      <a class="back-link" href="index.html">← トップページに戻る</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>当サイトに掲載されている画像・文章・作品について、AI学習への利用、トレース（トレパク）、無断転載・転載、二次利用を禁止します。スクリーンショットの転載・無断引用はご遠慮ください。</p>
+    <p>Please refrain from using any images, text, or works on this website for AI training, tracing, unauthorized reproduction, redistribution, or secondary use.</p>
+    <p>© 2026 浮世絵の勉強ノート</p>
+  </footer>
+
+</div>
+
+<script>
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#contact-form', formId: 'maqvpvoz' });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+</body>
+</html>
