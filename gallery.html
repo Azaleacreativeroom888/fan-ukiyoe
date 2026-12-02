@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ギャラリー｜浮世絵の勉強ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2250;
+    --navy-deep: #0a1738;
+    --sky: #9bdcf7;
+    --sky-dim: #6fb8d9;
+    --cream: #f6edd2;
+    --red: #d1202f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    padding: 16px;
+    font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    color: var(--sky);
+    line-height: 1.9;
+  }
+  .page {
+    background: var(--navy);
+    max-width: 1000px;
+    margin: 0 auto;
+    border: 2px solid var(--navy-deep);
+    outline: 1px solid var(--cream);
+    outline-offset: -8px;
+    overflow: hidden;
+  }
+  a { color: var(--sky); }
+  a:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 28px 40px 0;
+  }
+  .brand { font-weight: 800; font-size: 1.1rem; letter-spacing: .12em; text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 24px; flex-wrap: wrap; }
+  nav a { text-decoration: none; padding-bottom: 2px; border-bottom: 2px solid transparent; }
+  nav a:hover, nav a[aria-current="page"] { border-bottom-color: var(--red); }
+
+  .page-head { padding: 48px 40px 28px; }
+  h1 {
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    font-weight: 800;
+    color: var(--cream);
+    letter-spacing: .15em;
+    border-left: 4px solid var(--red);
+    padding-left: 16px;
+  }
+  .page-head p { margin-top: 14px; max-width: 520px; }
+
+  main section { padding: 48px 40px; border-top: 1px solid rgba(246,237,210,.35); }
+  h2 { font-size: 1.4rem; font-weight: 800; color: var(--cream); letter-spacing: .1em; }
+  h2::after { content: ""; display: block; width: 48px; height: 3px; background: var(--red); margin-top: 8px; }
+  .section-lead { margin: 16px 0 28px; max-width: 560px; }
+
+  /* works */
+  .works { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px; list-style: none; }
+  .work figure { border: 1px solid var(--cream); padding: 10px; }
+  .frame {
+    aspect-ratio: 3 / 4;
+    background: var(--navy-deep);
+    border: 1px dashed var(--sky-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sky-dim);
+    font-size: .85rem;
+    text-align: center;
+    padding: 8px;
+  }
+  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  figcaption { margin-top: 8px; font-size: .95rem; }
+  .tag {
+    display: inline-block;
+    background: var(--red);
+    color: var(--cream);
+    font-size: .75rem;
+    font-weight: 600;
+    padding: 0 8px;
+    margin-right: 6px;
+    letter-spacing: .08em;
+  }
+
+  /* 4koma */
+  .koma { max-width: 300px; margin: 0 auto; border: 2px solid var(--cream); padding: 10px; display: grid; gap: 10px; }
+  .koma .frame { aspect-ratio: 4 / 3; }
+  .koma-title { text-align: center; margin-top: 12px; }
+
+  /* columns */
+  .column { max-width: 640px; margin: 0 auto; padding: 24px 0; border-bottom: 1px dashed rgba(155,220,247,.35); }
+  .column:last-child { border-bottom: none; }
+  .column time {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--red);
+    font-weight: 800;
+    font-size: .8rem;
+    padding: 0 10px;
+  }
+  .column h3 { color: var(--cream); font-size: 1.15rem; margin: 6px 0; }
+
+  footer {
+    text-align: center;
+    padding: 28px 20px 36px;
+    border-top: 1px solid rgba(246,237,210,.35);
+    font-size: .85rem;
+    color: var(--sky-dim);
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 8px; }
+    header, .page-head, main section { padding-left: 22px; padding-right: 22px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <a class="brand" href="index.html">浮世絵の勉強ノート</a>
+    <nav aria-label="メインメニュー">
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="blog.html">ブログ</a></li>
+        <li><a href="gallery.html" aria-current="page">ギャラリー</a></li>
+        <li><a href="about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-head">
+    <h1>ギャラリー</h1>
+    <p>浮世絵を勉強して描いた漫画やイラスト、4コマを置いています。コラムも少しだけ。</p>
+  </div>
+
+  <main>
+    <section aria-labelledby="works-title">
+      <h2 id="works-title">漫画・イラスト</h2>
+      <p class="section-lead">枠の中の文字を、自分の作品の画像に差し替えてください。</p>
+      <ul class="works">
+        <li class="work">
+          <figure>
+            <div class="frame">画像をここに入れる<br>（&lt;img src="…"&gt;）</div>
+            <figcaption><span class="tag">イラスト</span>歌麿風の美人画</figcaption>
+          </figure>
+        </li>
+        <li class="work">
+          <figure>
+            <div class="frame">画像をここに入れる</div>
+            <figcaption><span class="tag">イラスト</span>大波と富士</figcaption>
+          </figure>
+        </li>
+        <li class="work">
+          <figure>
+            <div class="frame">画像をここに入れる</div>
+            <figcaption><span class="tag">漫画</span>絵師たちの日常（1ページ）</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="koma-title">
+      <h2 id="koma-title">4コマ</h2>
+      <p class="section-lead">浮世絵にまつわるできごとを、4コマにしていきます。</p>
+      <div class="koma" role="group" aria-label="4コマ漫画">
+        <div class="frame">1コマ目</div>
+        <div class="frame">2コマ目</div>
+        <div class="frame">3コマ目</div>
+        <div class="frame">4コマ目</div>
+      </div>
+      <p class="koma-title"><span class="tag">4コマ</span>第1話　摺師さんの手が速すぎる</p>
+    </section>
+
+    <section aria-labelledby="column-title">
+      <h2 id="column-title">コラム</h2>
+      <p class="section-lead">勉強していて気づいたことを、短く書いていきます。</p>
+      <article class="column">
+        <time datetime="2026-10-12">2026.10.12</time>
+        <h3>浮世絵は、江戸の漫画だった？</h3>
+        <p>北斎が描いた『北斎漫画』は、人物や動物のスケッチ集です。見開きにぎゅっと絵が詰まっていて、いまの漫画のネームにも少し似ています。線で動きを伝える工夫は、漫画を描く人にも役に立ちそうです。</p>
+      </article>
+      <article class="column">
+        <time datetime="2026-10-09">2026.10.09</time>
+        <h3>赤の使い方がうまい</h3>
+        <p>浮世絵では、赤が画面の中でひと目を引く色になっていることが多いです。広い面ではなく、帯や唇、太陽などの小さい面に置くのがポイントだと感じました。このサイトの赤も、少しだけ使っています。</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 浮世絵の勉強ノート</p>
+  </footer>
+
+</div>
+</body>
+</html>
