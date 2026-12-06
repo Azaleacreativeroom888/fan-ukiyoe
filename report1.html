@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浮世絵絵師一覧｜浮世絵の勉強ノート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2250;
+    --navy-deep: #0a1738;
+    --sky: #9bdcf7;
+    --sky-dim: #6fb8d9;
+    --cream: #f6edd2;
+    --red: #d1202f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    padding: 16px;
+    font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    color: var(--sky);
+    line-height: 1.9;
+  }
+  .page {
+    background: var(--navy);
+    max-width: 1000px;
+    margin: 0 auto;
+    border: 2px solid var(--navy-deep);
+    outline: 1px solid var(--cream);
+    outline-offset: -8px;
+    overflow: hidden;
+  }
+  a { color: var(--sky); }
+  a:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 28px 40px 0;
+  }
+  .brand { font-weight: 800; font-size: 1.1rem; letter-spacing: .12em; text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 24px; flex-wrap: wrap; }
+  nav a { text-decoration: none; padding-bottom: 2px; border-bottom: 2px solid transparent; }
+  nav a:hover, nav a[aria-current="page"] { border-bottom-color: var(--red); }
+
+  .page-head { padding: 48px 40px 28px; }
+  h1 {
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    font-weight: 800;
+    color: var(--cream);
+    letter-spacing: .15em;
+    border-left: 4px solid var(--red);
+    padding-left: 16px;
+  }
+  .page-head p { margin-top: 14px; max-width: 560px; }
+
+  .artists { list-style: none; padding: 0 40px 40px; max-width: 800px; margin: 0 auto; }
+  .artist {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 8px 28px;
+    padding: 22px 0 22px 18px;
+    border-left: 3px solid var(--red);
+    border-bottom: 1px dashed rgba(155,220,247,.35);
+  }
+  .artist:first-child { border-top: 1px dashed rgba(155,220,247,.35); }
+  .name { color: var(--cream); font-size: 1.25rem; font-weight: 800; letter-spacing: .08em; line-height: 1.5; }
+  .reading { display: block; font-size: .75rem; font-weight: 400; color: var(--sky-dim); letter-spacing: .05em; }
+  .years {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--red);
+    font-weight: 800;
+    font-size: .85rem;
+    padding: 0 10px;
+    margin-top: 6px;
+  }
+  .desc { align-self: center; }
+
+  .back { padding: 8px 40px 40px; }
+  .back a { text-decoration: none; border-bottom: 2px solid var(--red); }
+
+  footer {
+    text-align: center;
+    padding: 28px 20px 36px;
+    border-top: 1px solid rgba(246,237,210,.35);
+    font-size: .85rem;
+    color: var(--sky-dim);
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 8px; }
+    header, .page-head, .artists, .back { padding-left: 22px; padding-right: 22px; }
+    .artist { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <a class="brand" href="index.html">浮世絵の勉強ノート</a>
+    <nav aria-label="メインメニュー">
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="blog.html">ブログ</a></li>
+        <li><a href="gallery.html" aria-current="page">ギャラリー</a></li>
+        <li><a href="about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-head">
+    <h1>浮世絵絵師一覧</h1>
+    <p>浮世絵を描いた主な絵師を、生まれた年の早い順に並べています。生没年が諸説ある人は「頃」や「？」を付けています。</p>
+  </div>
+
+  <main>
+    <ol class="artists">
+      <li class="artist">
+        <div>
+          <h2 class="name">菱川師宣<span class="reading">ひしかわ もろのぶ</span></h2>
+          <span class="years">1618頃 〜 1694</span>
+        </div>
+        <p class="desc">浮世絵の祖といわれる絵師。それまで本の挿絵だった浮世絵を、一枚の絵として楽しめる形にした。代表作は「見返り美人図」。</p>
+      </li>
+      <li class="artist">
+        <div>
+          <h2 class="name">鈴木春信<span class="reading">すずき はるのぶ</span></h2>
+          <span class="years">1725？ 〜 1770</span>
+        </div>
+        <p class="desc">多色刷りの「錦絵」を完成させた絵師。細い体つきの若い男女を、やわらかな色で描いた。</p>
+      </li>
+      <li class="artist">
+        <div>
+          <h2 class="name">勝川春章<span class="reading">かつかわ しゅんしょう</span></h2>
+          <span class="years">1726 〜 1793</span>
+        </div>
+        <p class="desc">役者の顔を似せて描く「似顔絵」の役者絵を広めた。のちに肉筆画でも人気を集めた。</p>
+      </li>
+      <li class="artist">
+        <div>
+          <h2 class="name">鳥居清長<span class="reading">とりい きよなが</span></h2>
+          <span class="years">1752 〜 1815</span>
+        </div>
+        <p class="desc">背が高くすらりとした八頭身の美人を描いた。複数枚をつなげて一つの景色にする構図も得意だった。</p>
+      </li>
+      <li class="artist">
+        <div>
+          <h2 class="name">喜多川歌麿<span class="reading">きたがわ うたまろ</span></h2>
+          <span class="years">1753？ 〜 1806</span>
+        </div>
+        <p class="desc">顔と上半身をアップにした「美人大首絵」で人気を得た。髪の生え際やしぐさで、女性の気持ちまで描き分けた。</p>
+      </li>
+      <li class="artist">
+        <div>
+          <h2 class="name">葛飾北斎<span class="reading">かつしか ほくさい</span></h2>
+          <span class="years">1760 〜 1849</span>
+        </div>
+        <p class="desc">風景画の「冨嶽三十六景」で世界的に知られる。スケッチ集「北斎漫画」など、90年の生涯に膨大な作品を残した。</p>
+      </li>
+      <li class="artist">
+        <div>
+          <h2 class="name">東洲斎写楽<span class="reading">とうしゅうさい しゃらく</span></h2>
+          <span class="years">生没年不詳</span>
+        </div>
+        <p class="desc">1794年から約10か月だけ活動した謎の絵師。役者の特徴を強調した大首絵で知られ、正体は今も議論されている。</p>
+      </li>
+      <li class="artist">
+        <div>
+          <h2 class="name">歌川豊国（初代）<span class="reading">うたがわ とよくに</span></h2>
+          <span class="years">1769 〜 1825</span>
+        </div>
+        <p class="desc">歌川派を大きくした絵師で、役者絵で人気を得た。弟子から国貞、国芳らが出ている。</p>
+      </li>
+      <li class="artist">
+        <div>
+          <h2 class="name">歌川国貞<span class="reading">うたがわ くにさだ</span></h2>
+          <span class="years">1786 〜 1864</span>
+        </div>
+        <p class="desc">役者絵と美人画で人気を集め、数多くの作品を残した。のちに三代目歌川豊国を名のった。</p>
+      </li>
+      <li class="artist">
+        <div>
+          <h2 class="name">渓斎英泉<span class="reading">けいさい えいせん</span></h2>
+          <span class="years">1791 〜 1848</span>
+        </div>
+        <p class="desc">首が長く、気だるい表情の美人画を描いた。「木曽街道六十九次」では広重と競作した。</p>
+      </li>
+      <li class="artist">
+        <div>
+          <h2 class="name">歌川広重<span class="reading">うたがわ ひろしげ</span></h2>
+          <span class="years">1797 〜 1858</span>
+        </div>
+        <p class="desc">「東海道五十三次」や「名所江戸百景」で、旅や四季の空気感を描いた。その青色は海外の画家にも影響を与えた。</p>
+      </li>
+      <li class="artist">
+        <div>
+          <h2 class="name">歌川国芳<span class="reading">うたがわ くによし</span></h2>
+          <span class="years">1797 〜 1861</span>
+        </div>
+        <p class="desc">武者絵や、猫・だまし絵などの遊び心ある作品で人気を得た。迫力のある構図とユーモアが持ち味。</p>
+      </li>
+      <li class="artist">
+        <div>
+          <h2 class="name">月岡芳年<span class="reading">つきおか よしとし</span></h2>
+          <span class="years">1839 〜 1892</span>
+        </div>
+        <p class="desc">国芳の弟子で、劇的な場面を描く武者絵が得意。「最後の浮世絵師」と呼ばれることも多い。</p>
+      </li>
+      <li class="artist">
+        <div>
+          <h2 class="name">小林清親<span class="reading">こばやし きよちか</span></h2>
+          <span class="years">1847 〜 1915</span>
+        </div>
+        <p class="desc">明治の東京を、光と影のある「光線画」で描いた。文明開化の町の夜景や、火事の場面が知られる。</p>
+      </li>
+    </ol>
+  </main>
+
+  <p class="back"><a href="gallery.html">← ギャラリーに戻る</a></p>
+
+  <footer>
+    <p>© 2026 浮世絵の勉強ノート</p>
+  </footer>
+
+</div>
+</body>
+</html>
