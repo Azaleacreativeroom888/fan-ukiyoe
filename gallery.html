@@ -66,6 +66,24 @@
   h2::after { content: ""; display: block; width: 48px; height: 3px; background: var(--red); margin-top: 8px; }
   .section-lead { margin: 16px 0 28px; max-width: 560px; }
 
+  /* report link box */
+  .report-box {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    max-width: 640px;
+    text-decoration: none;
+    border: 2px solid var(--cream);
+    border-left: 8px solid var(--red);
+    padding: 20px 24px;
+    transition: background .2s;
+  }
+  .report-box:hover { background: var(--navy-deep); }
+  .report-box .tag { margin: 0 0 6px; }
+  .report-title { display: block; color: var(--cream); font-size: 1.3rem; font-weight: 800; letter-spacing: .1em; }
+  .report-desc { display: block; font-size: .9rem; color: var(--sky-dim); line-height: 1.7; }
+  .report-arrow { margin-left: auto; color: var(--red); font-size: 1.8rem; flex-shrink: 0; }
+
   /* works */
   .works { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px; list-style: none; }
   .work figure { border: 1px solid var(--cream); padding: 10px; }
@@ -147,6 +165,19 @@
   </div>
 
   <main>
+    <section aria-labelledby="report-title">
+      <h2 id="report-title">特集ページ</h2>
+      <p class="section-lead">絵師ごとの特徴をまとめたページです。</p>
+      <a class="report-box" href="report1.html">
+        <span>
+          <span class="tag">特集</span>
+          <span class="report-title">浮世絵絵師一覧</span>
+          <span class="report-desc">浮世絵を描いた絵師たちを、時代ごとにまとめています。</span>
+        </span>
+        <span class="report-arrow" aria-hidden="true">›</span>
+      </a>
+    </section>
+
     <section aria-labelledby="works-title">
       <h2 id="works-title">漫画・イラスト</h2>
       <p class="section-lead">枠の中の文字を、自分の作品の画像に差し替えてください。</p>
